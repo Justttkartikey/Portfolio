@@ -5,8 +5,7 @@ import { motion } from 'framer-motion';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import Image from 'next/image';
 
-const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/Portfolio' : '';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function About() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });

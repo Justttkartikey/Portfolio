@@ -17,8 +17,7 @@ interface Project {
   imageUrl: string;
 }
 
-const isProd = process.env.NODE_ENV === 'production';
-const basePath = isProd ? '/Portfolio' : '';
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const projectsList: Project[] = [
   {
