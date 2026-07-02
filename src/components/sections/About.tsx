@@ -5,6 +5,9 @@ import { motion } from 'framer-motion';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import Image from 'next/image';
 
+const isProd = process.env.NODE_ENV === 'production';
+const basePath = isProd ? '/Portfolio' : '';
+
 export default function About() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -71,7 +74,7 @@ export default function About() {
             >
               <div className="w-full h-full rounded-[18px] overflow-hidden relative" style={{ transform: 'translateZ(25px)' }}>
                 <Image
-                  src="/assets/profile.jpg"
+                  src={`${basePath}/assets/profile.jpg`}
                   alt="Kartikey Portrait"
                   fill
                   className="object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"

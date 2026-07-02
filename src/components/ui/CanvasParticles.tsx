@@ -115,20 +115,20 @@ export default function CanvasParticles() {
     const draw = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Prepare particles with their distance from mouse
+      // Prepare particles with their squared distance from mouse
       const particlesWithDistance = particles.map((p, index) => {
-        let dist = Infinity;
+        let distSq = Infinity;
         if (mouse.active) {
           const dx = mouse.x - p.x;
           const dy = mouse.y - p.y;
-          dist = Math.sqrt(dx * dx + dy * dy);
+          distSq = dx * dx + dy * dy;
         }
-        return { particle: p, dist, index };
+        return { particle: p, distSq, index };
       });
 
-      // Sort particles by distance (ascending) if mouse is active
+      // Sort particles by squared distance (ascending) if mouse is active
       if (mouse.active) {
-        particlesWithDistance.sort((a, b) => a.dist - b.dist);
+        particlesWithDistance.sort((a, b) => a.distSq - b.distSq);
       }
 
       // Track indices of the 20 closest particles when cursor is stopped
@@ -156,10 +156,11 @@ export default function CanvasParticles() {
         if (mouse.active) {
           const dx = mouse.x - p.x;
           const dy = mouse.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
           // If this is one of the closest 20 particles and cursor has stopped
           if (closestIndices.has(idx)) {
+            const dist = Math.sqrt(distSq);
             // Attraction (pulls them towards cursor - very slow and gentle)
             let pullFactor = 0.04;
             if (dist < 35) {
@@ -190,8 +191,9 @@ export default function CanvasParticles() {
               ctx.stroke();
             }
           } else {
-            // Normal particle: very subtle attraction if nearby
-            if (dist < 150) {
+            // Normal particle: very subtle attraction if nearby (150 * 150 = 22500)
+            if (distSq < 22500) {
+              const dist = Math.sqrt(distSq);
               p.vx += (dx / (dist || 1)) * 0.005;
               p.vy += (dy / (dist || 1)) * 0.005;
             }
@@ -205,13 +207,15 @@ export default function CanvasParticles() {
         ctx.fill();
 
         // Connect lines between neighboring particles
+        const limitSq = connectionDistance * connectionDistance;
         for (let j = idx + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
           const dy = p.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < connectionDistance) {
+          if (distSq < limitSq) {
+            const dist = Math.sqrt(distSq);
             const alpha = (1 - dist / connectionDistance) * 0.12;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);

@@ -17,6 +17,9 @@ interface Project {
   imageUrl: string;
 }
 
+const isProd = process.env.NODE_ENV === 'production';
+const basePath = isProd ? '/Portfolio' : '';
+
 const projectsList: Project[] = [
   {
     id: 'la-boveda',
@@ -26,7 +29,7 @@ const projectsList: Project[] = [
     techStack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind', 'Web Crypto API'],
     githubUrl: 'https://github.com/Justttkartikey/La-Boveda',
     liveUrl: 'https://justttkartikey.github.io/La-Boveda/',
-    imageUrl: '/assets/laptop-setup.png',
+    imageUrl: `${basePath}/assets/laptop-setup.png`,
   },
   {
     id: 'thoughts',
@@ -36,7 +39,7 @@ const projectsList: Project[] = [
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express', 'Local Storage'],
     githubUrl: 'https://github.com/Justttkartikey/Thoughts',
     liveUrl: 'https://justttkartikey.github.io/Thoughts/',
-    imageUrl: '/assets/thoughts-preview.png',
+    imageUrl: `${basePath}/assets/thoughts-preview.png`,
   },
 ];
 
